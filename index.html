@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ahmed Salem — Product imagery for UAE brands</title>
+<meta name="description" content="Four styled frames for one product, built from the brand's own photograph and the brand's own words about it.">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="preload" as="image" href="img/hero-nanjee.jpg">
+<style>
+:root{
+  --ink:#161514; --muted:#6b6660; --line:#e3ded6; --bg:#fbfaf7; --card:#fff;
+  --accent:#8a5a2b; --shadow:0 18px 40px -22px rgba(22,21,20,.45);
+  --pad:clamp(20px,5vw,72px); --maxw:1180px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:16px;padding:14px var(--pad);background:rgba(251,250,247,.86);backdrop-filter:blur(12px);
+  border-bottom:1px solid transparent;transform:translateY(-102%);transition:transform .45s var(--ease),border-color .3s}
+.hdr.show{transform:translateY(0);border-bottom-color:var(--line)}
+.hdr .nm{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+.hdr .ct{font-size:13px;color:var(--muted);text-decoration:none}
+.hdr .ct:hover{color:var(--ink)}
+
+/* hero */
+.hero{position:relative;padding:clamp(96px,16vh,150px) 0 clamp(48px,7vh,80px);overflow:hidden}
+.hero-grid{display:grid;gap:clamp(28px,5vw,56px);align-items:end}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr}}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 18px}
+h1{font-size:clamp(34px,7.2vw,62px);line-height:1.04;letter-spacing:-.025em;margin:0;font-weight:700;max-width:14ch}
+.sub{font-size:clamp(16px,2.2vw,19px);color:var(--muted);margin:22px 0 0;max-width:46ch}
+.hero-media{position:relative;overflow:hidden;border-radius:3px;box-shadow:var(--shadow);background:#efeae2}
+.hero-media img{width:100%;will-change:transform}
+.hero-media::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
+.cue{margin-top:clamp(28px,5vh,44px);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}
+.cue span{display:block;width:36px;height:1px;background:var(--line)}
+
+/* section heads */
+.sec{padding:clamp(56px,9vw,104px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
+  border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:clamp(20px,3vw,32px)}
+.sec-head h2{font-size:clamp(20px,3vw,26px);margin:0;letter-spacing:-.01em}
+.sec-head .meta{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* proof strip */
+.proof{background:#f4f1eb;border-block:1px solid var(--line)}
+.proof-grid{display:grid;gap:clamp(16px,2.5vw,28px)}
+@media(min-width:820px){.proof-grid{grid-template-columns:.9fr 1.6fr;align-items:start}}
+.proof-left figure{margin:0}
+.proof-left img{width:100%;background:#fff;border-radius:2px}
+.proof-right{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.6vw,16px)}
+.proof-right figure{margin:0}
+.proof-right img{width:100%;border-radius:2px}
+figcaption{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.proof-cap{font-size:clamp(15px,2vw,17px);margin:0 0 18px;max-width:52ch}
+
+/* product frames */
+.prod{margin:0 0 clamp(48px,8vw,88px)}
+.prod:last-child{margin-bottom:0}
+.prod-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.prod-head h3{font-size:clamp(18px,2.6vw,23px);margin:0;letter-spacing:-.01em}
+.prod-head .brand{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.prod-note{font-size:13px;color:var(--muted);margin:0 0 18px}
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.6vw,18px)}
+@media(max-width:520px){.frames{grid-template-columns:1fr}}
+.frame{position:relative;overflow:hidden;border-radius:2px;background:#efeae2;margin:0;
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.frame img{width:100%;transition:transform .8s var(--ease)}
+.frame figcaption{position:absolute;left:0;right:0;bottom:0;margin:0;padding:26px 14px 12px;color:#fff;
+  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  background:linear-gradient(to top,rgba(12,11,10,.62),rgba(12,11,10,0));
+  opacity:0;transform:translateY(6px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+@media(hover:hover){.frame:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .frame:hover img{transform:scale(1.035)}
+  .frame:hover figcaption{opacity:1;transform:none}}
+@media(hover:none){.frame figcaption{opacity:1;transform:none}}
+
+/* what you get */
+.cols{display:grid;gap:clamp(20px,3vw,34px)}
+@media(min-width:760px){.cols{grid-template-columns:repeat(3,1fr)}}
+.cols h3{font-size:16px;margin:0 0 6px}
+.cols p{margin:0;color:var(--muted);font-size:15px}
+
+/* packages */
+.packs{display:grid;gap:12px}
+@media(min-width:640px){.packs{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.packs{grid-template-columns:repeat(4,1fr)}}
+.pack{border:1px solid var(--line);border-radius:4px;background:var(--card);padding:20px 18px}
+.pack .k{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.pack .p{font-size:clamp(24px,3.4vw,28px);font-weight:700;margin:8px 0 2px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pack .usd{font-size:12px;color:var(--muted);margin-bottom:12px}
+.pack .w{font-size:14px;color:var(--ink)}
+.note-line{font-size:15px;color:var(--muted);margin:0 0 18px;max-width:60ch}
+
+/* contact */
+.contact{border-top:1px solid var(--line);padding:clamp(48px,8vw,84px) 0 clamp(40px,6vw,64px)}
+.contact h2{font-size:clamp(26px,4.4vw,38px);margin:0 0 10px;letter-spacing:-.02em}
+.contact .links{display:flex;flex-direction:column;gap:6px;margin-top:18px;font-size:16px}
+.contact a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.contact a:hover{border-color:var(--ink)}
+.foot{margin-top:clamp(36px,6vw,56px);font-size:12.5px;color:var(--muted);max-width:70ch}
+
+/* motion */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease);
+  transition-delay:calc(var(--i,0) * 70ms)}
+.rv.in{opacity:1;transform:none}
+.rv-img{opacity:0;transform:scale(1.045);transition:opacity 1s var(--ease),transform 1.1s var(--ease);
+  transition-delay:calc(var(--i,0) * 70ms)}
+.rv-img.in{opacity:1;transform:none}
+.price .p{opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.price.in .p{opacity:1;transform:none}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv,.rv-img,.price .p{opacity:1!important;transform:none!important;transition:none!important}
+  .hdr{transition:none}
+  .frame,.frame img,.frame figcaption{transition:none}
+}
+</style>
+<noscript><style>.rv,.rv-img,.price .p{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <div class="nm">Ahmed Salem</div>
+  <a class="ct" href="#contact">Get in touch</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow rv">Product imagery &middot; UAE</p>
+        <h1 class="rv" style="--i:1">Product imagery for UAE brands, built on the product you already sell.</h1>
+        <p class="sub rv" style="--i:2">Four styled frames for one product, made from the brand's own photograph and the brand's own words about it. The product stays exactly as it is: same shape, same colour, same lettering. Only the light, the set and the frame change.</p>
+        <p class="cue rv" style="--i:3"><span></span>Scroll</p>
+      </div>
+      <div class="hero-media rv-img" data-parallax="0.06">
+        <img src="hero-nanjee.jpg" width="1022" height="1280" alt="18K gold dolphin pendant necklace worn on the neck" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <section class="proof sec">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2>The argument, in one strip</h2>
+        <div class="meta">Nanjee Jewellery &middot; AFN00106</div>
+      </div>
+      <p class="proof-cap rv" style="--i:1">On the left, the brand's own product photo. On the right, four frames made from it.</p>
+      <div class="proof-grid">
+        <div class="proof-left" data-parallax="0.035">
+          <figure class="rv-img">
+            <img src="original-nanjee.jpg" width="1896" height="1481" loading="lazy" decoding="async" alt="The brand's original product photograph of the necklace">
+            <figcaption>The original</figcaption>
+          </figure>
+        </div>
+        <div class="proof-right">
+          <figure class="rv-img" style="--i:1"><img src="nanjee-1.jpg" width="880" height="1102" loading="lazy" decoding="async" alt="Frame one"><figcaption>Frame 1</figcaption></figure>
+          <figure class="rv-img" style="--i:2"><img src="nanjee-2.jpg" width="880" height="1102" loading="lazy" decoding="async" alt="Frame two"><figcaption>Frame 2</figcaption></figure>
+          <figure class="rv-img" style="--i:3"><img src="nanjee-3.jpg" width="880" height="1102" loading="lazy" decoding="async" alt="Frame three"><figcaption>Frame 3</figcaption></figure>
+          <figure class="rv-img" style="--i:4"><img src="nanjee-4.jpg" width="880" height="1102" loading="lazy" decoding="async" alt="Frame four"><figcaption>Frame 4</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2>Selected work</h2>
+        <div class="meta">Two brands &middot; three products</div>
+      </div>
+
+      <article class="prod">
+        <div class="prod-head rv"><h3>18K Gold necklace AFN00106</h3><div class="brand">Nanjee Jewellery</div></div>
+        <p class="prod-note rv" style="--i:1">Dubai &middot; 18K yellow gold, 1.43 g</p>
+        <div class="frames">
+          <figure class="frame rv-img"><img src="nanjee-1.jpg" width="880" height="1102" loading="lazy" decoding="async" alt="Necklace worn on the neck"><figcaption>On the neck</figcaption></figure>
+          <figure class="frame rv-img" style="--i:1"><img src="nanjee-2.jpg" width="880" height="1102" loading="lazy" decoding="async" alt="Necklace on silk"><figcaption>Silk flat-lay</figcaption></figure>
+          <figure class="frame rv-img" style="--i:2"><img src="nanjee-3.jpg" width="880" height="1102" loading="lazy" decoding="async" alt="Macro of the pendant"><figcaption>Macro</figcaption></figure>
+          <figure class="frame rv-img" style="--i:3"><img src="nanjee-4.jpg" width="880" height="1102" loading="lazy" decoding="async" alt="Top-down on stone"><figcaption>Stone top-down</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="prod">
+        <div class="prod-head rv"><h3>Premium Burner Gift Set</h3><div class="brand">Touch of Oud</div></div>
+        <p class="prod-note rv" style="--i:1">Dubai &middot; five-piece oud set</p>
+        <div class="frames">
+          <figure class="frame rv-img"><img src="oud-1.jpg" width="880" height="1102" loading="lazy" decoding="async" alt="Overhead flat-lay of the gift set"><figcaption>Top-down flat-lay</figcaption></figure>
+          <figure class="frame rv-img" style="--i:1"><img src="oud-2.jpg" width="880" height="1102" loading="lazy" decoding="async" alt="The burner lit, smoke rising"><figcaption>Lit burner</figcaption></figure>
+          <figure class="frame rv-img" style="--i:2"><img src="oud-3.jpg" width="880" height="1102" loading="lazy" decoding="async" alt="Macro of the flower pattern"><figcaption>Macro</figcaption></figure>
+          <figure class="frame rv-img" style="--i:3"><img src="oud-4.jpg" width="880" height="1102" loading="lazy" decoding="async" alt="The closed gift box by a doorway"><figcaption>Closed box</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="prod">
+        <div class="prod-head rv"><h3>Antique Lake Blue Burner</h3><div class="brand">Touch of Oud</div></div>
+        <p class="prod-note rv" style="--i:1">Dubai &middot; crystal burner</p>
+        <div class="frames">
+          <figure class="frame rv-img"><img src="lake-1.jpg" width="880" height="1102" loading="lazy" decoding="async" alt="Crystal burner, studio hero"><figcaption>Hero</figcaption></figure>
+          <figure class="frame rv-img" style="--i:1"><img src="lake-2.jpg" width="880" height="1102" loading="lazy" decoding="async" alt="Crystal burner in a lifestyle scene"><figcaption>Lifestyle</figcaption></figure>
+          <figure class="frame rv-img" style="--i:2"><img src="lake-3.jpg" width="880" height="1102" loading="lazy" decoding="async" alt="Crystal burner on dark stone"><figcaption>Campaign</figcaption></figure>
+          <figure class="frame rv-img" style="--i:3"><img src="lake-4.jpg" width="880" height="1102" loading="lazy" decoding="async" alt="Detail of the crystal rim"><figcaption>Detail</figcaption></figure>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" style="background:#f4f1eb;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head rv"><h2>What a brand gets</h2></div>
+      <div class="cols">
+        <div class="rv"><h3>Four frames per product</h3><p>A hero, a lifestyle scene, a campaign frame and a detail close-up. Each one does a different job on the product page.</p></div>
+        <div class="rv" style="--i:1"><h3>Banners and pages</h3><p>Collection banners built from the same frames, and a product page laid out around them when the listing needs rebuilding.</p></div>
+        <div class="rv" style="--i:2"><h3>Video from the same frames</h3><p>A short silent montage, four shots, with the text set on screen. Cut for a product listing, a reel or an ad.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="packages">
+    <div class="wrap">
+      <div class="sec-head rv"><h2>Packages</h2><div class="meta">Per product &middot; delivered ready to upload</div></div>
+      <p class="note-line rv" style="--i:1">Half what a studio charges today for white-background product photography, for styled work.</p>
+      <div class="packs">
+        <div class="pack rv price" style="--i:0"><div class="k">Trial</div><div class="p" data-count="1250">AED 1,250</div><div class="usd">about $340</div><div class="w">10 images, delivered ready for the product page.</div></div>
+        <div class="pack rv price" style="--i:1"><div class="k">Basic</div><div class="p" data-count="3000">AED 3,000</div><div class="usd">about $817</div><div class="w">30 images plus 3 banners, one collection.</div></div>
+        <div class="pack rv price" style="--i:2"><div class="k">Full</div><div class="p" data-count="4500">AED 4,500</div><div class="usd">about $1,225</div><div class="w">60 images, 5 banners and one product page.</div></div>
+        <div class="pack rv price" style="--i:3"><div class="k">Video</div><div class="p" data-count="375">AED 375</div><div class="usd">about $102</div><div class="w">A four-shot montage for one brand, text on screen.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="contact" id="contact">
+    <div class="wrap">
+      <h2 class="rv">Tell me the product. You'll have the frames.</h2>
+      <p class="sub rv" style="--i:1;margin-top:6px">Send one product photo and the brand's own description of it.</p>
+      <div class="links rv" style="--i:2">
+        <div><strong>Ahmed Salem</strong> &middot; Product imagery &amp; PDP design</div>
+        <a href="https://wa.me/201501089644">WhatsApp +20 150 108 9644</a>
+        <a href="mailto:ahmedelsayedsalem177@gmail.com">ahmedelsayedsalem177@gmail.com</a>
+      </div>
+      <p class="foot rv" style="--i:3">Every frame is made from the brand's own product photograph. Nothing is reshot, nothing is shipped, and the product itself is never altered.</p>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* reveal on scroll */
+  var rv = [].slice.call(document.querySelectorAll('.rv, .rv-img, .price'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    rv.forEach(function(el){ io.observe(el); });
+  } else {
+    rv.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* price count-up */
+  if (!reduce) {
+    var counted = new WeakSet();
+    var pio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting || counted.has(e.target)) return;
+        counted.add(e.target);
+        var el = e.target, to = parseInt(el.getAttribute('data-count'), 10);
+        var t0 = performance.now(), dur = 900;
+        (function tick(t){
+          var k = Math.min(1, (t - t0) / dur);
+          var v = Math.round(to * (1 - Math.pow(1 - k, 3)));
+          el.textContent = 'AED ' + v.toLocaleString('en-US');
+          if (k < 1) requestAnimationFrame(tick);
+        })(t0);
+        pio.unobserve(el);
+      });
+    }, {threshold:0.5});
+    [].forEach.call(document.querySelectorAll('.p[data-count]'), function(el){ pio.observe(el); });
+  }
+
+  /* sticky header: show on scroll up, hide on scroll down */
+  var hdr = document.getElementById('hdr'), lastY = window.scrollY, ticking = false;
+  function onScroll(){
+    var y = window.scrollY;
+    if (y > 120 && y < lastY - 4) hdr.classList.add('show');
+    else if (y < lastY + 4 && y > 240) hdr.classList.remove('show');
+    if (y <= 120) hdr.classList.remove('show');
+    lastY = y; ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, {passive:true});
+
+  /* gentle parallax */
+  if (!reduce) {
+    var px = [].slice.call(document.querySelectorAll('[data-parallax]'));
+    var raf = false;
+    function para(){
+      var vh = window.innerHeight;
+      px.forEach(function(el){
+        var r = el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        var speed = parseFloat(el.getAttribute('data-parallax')) || 0.05;
+        var mid = r.top + r.height / 2 - vh / 2;
+        el.style.transform = 'translate3d(0,' + (-mid * speed).toFixed(2) + 'px,0)';
+      });
+      raf = false;
+    }
+    window.addEventListener('scroll', function(){
+      if (!raf) { raf = true; requestAnimationFrame(para); }
+    }, {passive:true});
+    window.addEventListener('resize', function(){
+      if (!raf) { raf = true; requestAnimationFrame(para); }
+    }, {passive:true});
+    para();
+  }
+})();
+</script>
+</body>
+</html>
