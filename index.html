@@ -86,6 +86,12 @@ figcaption{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:
   .frame:hover figcaption{opacity:1;transform:none}}
 @media(hover:none){.frame figcaption{opacity:1;transform:none}}
 
+
+/* montage reels */
+.reel{margin:clamp(18px,3vw,26px) 0 0;max-width:560px}
+.reel video{display:block;width:100%;height:auto;border-radius:2px;background:#0c0b0a;cursor:pointer}
+.reel figcaption{margin-top:10px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
 /* what you get */
 .cols{display:grid;gap:clamp(20px,3vw,34px)}
 @media(min-width:760px){.cols{grid-template-columns:repeat(3,1fr)}}
@@ -192,6 +198,10 @@ figcaption{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:
           <figure class="frame rv-img" style="--i:2"><img src="nanjee-3.jpg" width="880" height="1102" loading="lazy" decoding="async" alt="Macro of the pendant"><figcaption>Macro</figcaption></figure>
           <figure class="frame rv-img" style="--i:3"><img src="nanjee-4.jpg" width="880" height="1102" loading="lazy" decoding="async" alt="Top-down on stone"><figcaption>Stone top-down</figcaption></figure>
         </div>
+        <figure class="reel rv-img">
+          <video class="montage" poster="nanjee-montage.jpg" width="1080" height="1350" muted loop playsinline preload="none" data-src="nanjee-montage.mp4" aria-label="Ten second montage of the necklace"></video>
+          <figcaption>Montage &middot; 10s</figcaption>
+        </figure>
       </article>
 
       <article class="prod">
@@ -203,6 +213,10 @@ figcaption{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:
           <figure class="frame rv-img" style="--i:2"><img src="oud-3.jpg" width="880" height="1102" loading="lazy" decoding="async" alt="Macro of the flower pattern"><figcaption>Macro</figcaption></figure>
           <figure class="frame rv-img" style="--i:3"><img src="oud-4.jpg" width="880" height="1102" loading="lazy" decoding="async" alt="The closed gift box by a doorway"><figcaption>Closed box</figcaption></figure>
         </div>
+        <figure class="reel rv-img">
+          <video class="montage" poster="oud-montage.jpg" width="1080" height="1350" muted loop playsinline preload="none" data-src="oud-montage.mp4" aria-label="Twelve second montage of the gift set"></video>
+          <figcaption>Montage &middot; 12s</figcaption>
+        </figure>
       </article>
 
       <article class="prod">
@@ -330,6 +344,24 @@ figcaption{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:
     }, {passive:true});
     para();
   }
+})();
+</script>
+
+<script>
+(function(){
+  var vids=document.querySelectorAll('video.montage');
+  if(!vids.length) return;
+  function load(v){ if(!v.src && v.dataset.src){ v.src=v.dataset.src; v.load(); } }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(e.target);io.unobserve(e.target);}});},{rootMargin:'400px'});
+    vids.forEach(function(v){io.observe(v);});
+  } else { vids.forEach(load); }
+  vids.forEach(function(v){
+    v.addEventListener('click',function(){
+      if(v.paused){ v.controls=true; v.play(); } else { v.pause(); }
+    });
+    v.addEventListener('play',function(){ v.controls=true; });
+  });
 })();
 </script>
 </body>
